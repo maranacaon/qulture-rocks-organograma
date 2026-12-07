@@ -82,6 +82,14 @@ O Prisma Client é gerado em `apps/api/src/generated/prisma` (ignorado pelo git)
 
 O schema é **Code-First**: as classes e resolvers do NestJS geram o arquivo [`apps/api/src/schema.gql`](apps/api/src/schema.gql) ao subir a API em desenvolvimento. O arquivo é versionado e será a fonte dos tipos do frontend.
 
+### Operações
+
+| Operação | Descrição | Erros possíveis |
+| --- | --- | --- |
+| `createCompany(input: { name })` | Cadastra uma empresa (nome obrigatório, até 120 caracteres, espaços nas pontas removidos) | `BAD_USER_INPUT` |
+| `companies` | Lista as empresas em ordem alfabética | |
+| `company(id)` | Busca uma empresa | `NOT_FOUND` |
+
 ### Erros
 
 Todo erro é devolvido em `errors[].extensions.code`. Os códigos representam a **semântica de domínio** da aplicação, independente do transporte, e são definidos em [`domain.error.ts`](apps/api/src/shared/errors/domain.error.ts).
