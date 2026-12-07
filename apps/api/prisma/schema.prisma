@@ -1,0 +1,43 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Company {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  employees Employee[]
+
+  @@map("companies")
+}
+
+model Employee {
+  id        String    @id @default(uuid())
+  companyId String
+  name      String
+  email     String
+  picture   String?
+  managerId String?
+  active    Boolean   @default(true)
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  company Company    @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  manager Employee?  @relation("EmployeeManager", fields: [managerId], references: [id], onDelete: Restrict)
+  reports Employee[] @relation("EmployeeManager")
+
+  @@unique([companyId, email])
+  @@index([companyId, active])
+  @@index([managerId])
+  @@map("employees")
+}

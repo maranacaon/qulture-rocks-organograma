@@ -12,7 +12,7 @@ Aplicação monolítica (API GraphQL + frontend) para gerenciar o organograma de
 | API (`apps/api`) | NestJS, GraphQL (Code-First, Apollo), `class-validator`, Vitest, Supertest |
 | Web (`apps/web`) | Next.js (App Router), React, TypeScript |
 | UI | Tailwind CSS, shadcn/ui (Radix), CVA, `clsx` + `tailwind-merge` |
-| Banco | PostgreSQL (via Docker Compose) |
+| Banco | PostgreSQL 16 (Docker Compose) e Prisma ORM |
 
 ## Estrutura
 
@@ -30,7 +30,7 @@ Aplicação monolítica (API GraphQL + frontend) para gerenciar o organograma de
 
 - Node.js 22 (`.nvmrc`)
 - pnpm (`npm install -g pnpm`)
-- Docker (para o PostgreSQL, usado a partir das próximas etapas)
+- Docker (PostgreSQL local)
 
 ## Como rodar
 
@@ -40,6 +40,11 @@ pnpm install
 # variáveis de ambiente
 cp .env.example .env
 cp apps/api/.env.example apps/api/.env
+
+# banco de dados
+pnpm db:up        # sobe o PostgreSQL
+pnpm db:migrate   # aplica as migrations
+pnpm db:seed      # dados de exemplo (opcional)
 
 # API (http://localhost:3001) e Web (http://localhost:3000)
 pnpm dev
@@ -52,12 +57,26 @@ Verificação rápida da API:
 - `GET http://localhost:3001/health` retorna `{ "status": "ok" }`.
 - GraphQL em `http://localhost:3001/graphql` (Apollo Sandbox em desenvolvimento): `{ health }` retorna `"ok"`.
 
-### Banco de dados
+## Banco de dados
 
-```bash
-pnpm db:up     # sobe o PostgreSQL
-pnpm db:down   # derruba o PostgreSQL
-```
+O PostgreSQL sobe via Docker Compose na porta **5433** do host (a porta padrão 5432 costuma estar ocupada por instalações locais). Para alterar, ajuste `POSTGRES_PORT` no `.env` e a `DATABASE_URL` em `apps/api/.env`.
+
+| Comando | Descrição |
+| --- | --- |
+| `pnpm db:up` / `pnpm db:down` | Sobe / derruba o PostgreSQL |
+| `pnpm db:migrate` | Cria e aplica migrations em desenvolvimento (`prisma migrate dev`) |
+| `pnpm db:seed` | Popula empresas e organogramas de exemplo (não faz nada se já houver empresas) |
+| `pnpm db:reset` | Recria o banco, aplica as migrations e executa o seed |
+
+O Prisma Client é gerado em `apps/api/src/generated/prisma` (ignorado pelo git) automaticamente no `pnpm install`.
+
+### Modelo
+
+- **Company**: `id`, `name`.
+- **Employee**: `id`, `companyId`, `name`, `email`, `picture`, `managerId`, `active`, `deletedAt`.
+  - A hierarquia é uma *adjacency list* (`managerId` aponta para outro colaborador).
+  - `@@unique([companyId, email])`: o e-mail é único por empresa. Como colaboradores desativados nunca são removidos (soft delete com `active = false`), o e-mail deles continua reservado e **não pode ser reutilizado** na mesma empresa.
+  - As chaves estrangeiras usam `ON DELETE RESTRICT`, impedindo a remoção física de empresas e gestores com vínculos.
 
 ## API GraphQL
 

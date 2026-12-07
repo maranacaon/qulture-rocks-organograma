@@ -16,6 +16,9 @@
     "test": "pnpm -r test",
     "test:e2e": "pnpm -r --if-present test:e2e",
     "db:up": "docker compose up -d",
-    "db:down": "docker compose down"
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @org-chart/api db:migrate",
+    "db:seed": "pnpm --filter @org-chart/api db:seed",
+    "db:reset": "pnpm --filter @org-chart/api db:reset"
   }
 }
