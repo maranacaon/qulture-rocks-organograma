@@ -168,3 +168,6 @@ pnpm lint && pnpm test && pnpm test:e2e && pnpm build
   - Principal: `#5a0048`
   - Secundárias: `#dec9dc`, `#dbe4fb`, `#2d5bd6`
   - Fundo da área principal: `#fafafa` · Sidebar: `#ffffff`
+- Primitivos em `apps/web/src/components/ui` (shadcn/ui + Radix + CVA).
+- Componentes compostos e reutilizáveis em `components/layout`, `components/patterns` e `components/brand`.
+- Referência visual disponível em `http://localhost:3000/design-system`, com exemplos de shell responsivo, sidebar, cabeçalho, cards, métricas, campos, badges, diálogos e estados de carregamento/vazio.
