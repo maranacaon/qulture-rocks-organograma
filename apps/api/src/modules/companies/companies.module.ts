@@ -14,6 +14,6 @@ import { CompanyResolver } from './presentation/company.resolver.js';
     GetCompanyUseCase,
     { provide: COMPANY_REPOSITORY, useClass: PrismaCompanyRepository },
   ],
-  exports: [COMPANY_REPOSITORY],
+  exports: [GetCompanyUseCase],
 })
 export class CompaniesModule {}
