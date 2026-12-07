@@ -97,6 +97,19 @@ O schema é **Code-First**: as classes e resolvers do NestJS geram o arquivo [`a
 
 A exclusão é um *soft delete*: o registro permanece no banco com `active = false` e `deletedAt` preenchido, e deixa de aparecer em qualquer listagem. Na mesma transação, os **subordinados diretos** do colaborador ficam sem gestor (`managerId = null`); os demais níveis continuam ligados aos seus próprios gestores. O e-mail de um colaborador desativado continua reservado na empresa.
 
+### Regras da hierarquia
+
+Implementadas como funções puras (dependendo apenas dos argumentos recebidos) [`modules/hierarchy/domain`](apps/api/src/modules/hierarchy/domain), sem dependência de Nest, Prisma ou GraphQL. Toda violação é um `UNPROCESSABLE_ENTITY`.
+
+| Regra | Onde |
+| --- | --- |
+| Um colaborador não pode ser gestor de si mesmo | `assertCanAssignManager` |
+| Colaborador e gestor precisam ser da mesma empresa | `assertCanAssignManager` |
+| Colaboradores desativados não participam da hierarquia | `assertCanAssignManager` |
+| Sem ciclos: o gestor não pode estar abaixo do colaborador, direta ou indiretamente | `wouldCreateCycle` (sobe a cadeia de gestores a partir do novo gestor) |
+
+O limite de um gestor por colaborador é garantido pelo próprio modelo (`managerId` único). Essas regras serão aplicadas pela mutation de atribuição de gestor na próxima tarefa.
+
 ### Erros
 
 Todo erro é devolvido em `errors[].extensions.code`. Os códigos representam a **semântica de domínio** da aplicação, independente do transporte, e são definidos em [`domain.error.ts`](apps/api/src/shared/errors/domain.error.ts).
