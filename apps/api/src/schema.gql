@@ -2,6 +2,11 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+input AssignManagerInput {
+  employeeId: ID!
+  managerId: ID
+}
+
 type Company {
   createdAt: DateTime!
   id: ID!
@@ -36,6 +41,9 @@ type Employee {
 }
 
 type Mutation {
+  """Assigns a manager, or removes it when managerId is null"""
+  assignManager(input: AssignManagerInput!): Employee!
+
   """Registers a new company"""
   createCompany(input: CreateCompanyInput!): Company!
 
@@ -48,6 +56,11 @@ type Mutation {
   deactivateEmployee(id: ID!): Employee!
 }
 
+type OrgChartNode {
+  employee: Employee!
+  reports: [OrgChartNode!]!
+}
+
 type Query {
   """Lists all companies"""
   companies: [Company!]!
@@ -55,9 +68,21 @@ type Query {
   """Finds a company by id"""
   company(id: ID!): Company!
 
+  """Lists the direct reports of an employee"""
+  directReports(employeeId: ID!): [Employee!]!
+
   """Lists the active employees of a company"""
   employees(companyId: ID!): [Employee!]!
 
   """Service liveness probe"""
   health: String!
+
+  """Returns the active organization tree of a company"""
+  orgChart(companyId: ID!): [OrgChartNode!]!
+
+  """Lists employees managed by the employee manager"""
+  peers(employeeId: ID!): [Employee!]!
+
+  """Lists the second-level reports of an employee"""
+  secondLevelReports(employeeId: ID!): [Employee!]!
 }

@@ -92,6 +92,11 @@ O schema é **Code-First**: as classes e resolvers do NestJS geram o arquivo [`a
 | `createEmployee(input: { companyId, name, email, picture })` | Cadastra um colaborador em uma empresa. `email` é normalizado (minúsculas) e `picture` é uma URL `http(s)` opcional | `BAD_USER_INPUT`, `NOT_FOUND`, `CONFLICT` |
 | `employees(companyId)` | Lista os colaboradores **ativos** de uma empresa em ordem alfabética | `NOT_FOUND` |
 | `deactivateEmployee(id)` | Desativa o colaborador (operação idempotente) | `NOT_FOUND` |
+| `assignManager(input: { employeeId, managerId })` | Atribui o gestor; `managerId: null` remove o gestor atual | `NOT_FOUND`, `UNPROCESSABLE_ENTITY` |
+| `peers(employeeId)` | Lista os colaboradores ativos com o mesmo gestor | `NOT_FOUND` |
+| `directReports(employeeId)` | Lista os liderados diretos ativos | `NOT_FOUND` |
+| `secondLevelReports(employeeId)` | Lista os liderados dos liderados diretos | `NOT_FOUND` |
+| `orgChart(companyId)` | Retorna a árvore ativa da empresa, com líderes e `reports` aninhados | `NOT_FOUND`, `UNPROCESSABLE_ENTITY` |
 
 #### Desativação de colaboradores
 
@@ -108,7 +113,7 @@ Implementadas como funções puras (dependendo apenas dos argumentos recebidos) 
 | Colaboradores desativados não participam da hierarquia | `assertCanAssignManager` |
 | Sem ciclos: o gestor não pode estar abaixo do colaborador, direta ou indiretamente | `wouldCreateCycle` (sobe a cadeia de gestores a partir do novo gestor) |
 
-O limite de um gestor por colaborador é garantido pelo próprio modelo (`managerId` único). Essas regras serão aplicadas pela mutation de atribuição de gestor na próxima tarefa.
+O limite de um gestor por colaborador é garantido pelo próprio modelo (`managerId` único). A `assignManager` aplica essas regras dentro da mesma transação da alteração e serializa as mudanças por empresa com um advisory lock do PostgreSQL. Assim, duas requisições simultâneas não conseguem criar um ciclo. A árvore é montada em O(n) a partir de uma única consulta dos colaboradores ativos da empresa; se detectar um ciclo persistido, devolve `UNPROCESSABLE_ENTITY`.
 
 ### Erros
 
