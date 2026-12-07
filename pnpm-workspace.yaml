@@ -2,5 +2,6 @@ packages:
   - "apps/*"
 
 allowBuilds:
+  "@apollo/protobufjs": false
   sharp: false
   unrs-resolver: false
