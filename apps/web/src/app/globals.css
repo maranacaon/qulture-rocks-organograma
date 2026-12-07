@@ -30,6 +30,8 @@
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
+  --shadow-card: 0 1px 2px rgb(28 26 29 / 0.04);
+  --shadow-card-hover: 0 8px 28px rgb(90 0 72 / 0.08);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-primary-soft-foreground: var(--primary-soft-foreground);
@@ -64,7 +66,7 @@
   --muted-foreground: #6b666b;
   --accent: #dec9dc;
   --accent-foreground: #5a0048;
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: #c43a4c;
   --border: #e6e3e6;
   --input: #e6e3e6;
   --ring: #5a0048;
@@ -73,7 +75,7 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 0.75rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #1c1a1d;
   --sidebar-primary: #5a0048;
@@ -93,5 +95,13 @@
   }
   html {
     @apply font-sans;
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--primary);
   }
 }
