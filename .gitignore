@@ -1,6 +1,9 @@
 # dependencies
 node_modules/
 
+# generated
+apps/api/src/generated/
+
 # builds
 dist/
 .next/
