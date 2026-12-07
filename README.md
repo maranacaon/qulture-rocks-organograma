@@ -89,6 +89,13 @@ O schema é **Code-First**: as classes e resolvers do NestJS geram o arquivo [`a
 | `createCompany(input: { name })` | Cadastra uma empresa (nome obrigatório, até 120 caracteres, espaços nas pontas removidos) | `BAD_USER_INPUT` |
 | `companies` | Lista as empresas em ordem alfabética | |
 | `company(id)` | Busca uma empresa | `NOT_FOUND` |
+| `createEmployee(input: { companyId, name, email, picture })` | Cadastra um colaborador em uma empresa. `email` é normalizado (minúsculas) e `picture` é uma URL `http(s)` opcional | `BAD_USER_INPUT`, `NOT_FOUND`, `CONFLICT` |
+| `employees(companyId)` | Lista os colaboradores **ativos** de uma empresa em ordem alfabética | `NOT_FOUND` |
+| `deactivateEmployee(id)` | Desativa o colaborador (operação idempotente) | `NOT_FOUND` |
+
+#### Desativação de colaboradores
+
+A exclusão é um *soft delete*: o registro permanece no banco com `active = false` e `deletedAt` preenchido, e deixa de aparecer em qualquer listagem. Na mesma transação, os **subordinados diretos** do colaborador ficam sem gestor (`managerId = null`); os demais níveis continuam ligados aos seus próprios gestores. O e-mail de um colaborador desativado continua reservado na empresa.
 
 ### Erros
 

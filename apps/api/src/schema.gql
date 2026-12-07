@@ -12,14 +12,40 @@ input CreateCompanyInput {
   name: String!
 }
 
+input CreateEmployeeInput {
+  companyId: ID!
+  email: String!
+  name: String!
+  picture: String
+}
+
 """
 A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
 """
 scalar DateTime
 
+type Employee {
+  active: Boolean!
+  companyId: ID!
+  createdAt: DateTime!
+  email: String!
+  id: ID!
+  managerId: ID
+  name: String!
+  picture: String
+}
+
 type Mutation {
   """Registers a new company"""
   createCompany(input: CreateCompanyInput!): Company!
+
+  """Registers an employee in a company"""
+  createEmployee(input: CreateEmployeeInput!): Employee!
+
+  """
+  Deactivates an employee and releases their direct reports from the manager
+  """
+  deactivateEmployee(id: ID!): Employee!
 }
 
 type Query {
@@ -28,6 +54,9 @@ type Query {
 
   """Finds a company by id"""
   company(id: ID!): Company!
+
+  """Lists the active employees of a company"""
+  employees(companyId: ID!): [Employee!]!
 
   """Service liveness probe"""
   health: String!
