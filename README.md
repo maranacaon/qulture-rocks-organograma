@@ -94,8 +94,6 @@ O schema é **Code-First**: as classes e resolvers do NestJS geram o arquivo [`a
 | Hierarquia (3.1) | Associação de gestor, mesma empresa, máximo de um gestor e prevenção de ciclos, inclusive sob concorrência |
 | Relações (3.2, 3.3, 3.4) | Pares, liderados diretos e liderados de segundo nível, também exibidos no drawer do organograma |
 
-O desafio não exige autenticação. Departamentos, upload binário de fotos, lista de desativados e exclusão física ficaram fora do escopo do MVP.
-
 ### Operações
 
 | Operação | Descrição | Erros possíveis |
