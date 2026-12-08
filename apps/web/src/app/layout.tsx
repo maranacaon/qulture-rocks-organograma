@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
+import "@xyflow/react/dist/style.css";
 import { ApolloProvider } from "@/lib/graphql/apollo-provider";
 import "./globals.css";
 
