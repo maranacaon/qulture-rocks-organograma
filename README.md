@@ -85,6 +85,17 @@ O Prisma Client é gerado em `apps/api/src/generated/prisma` (ignorado pelo git)
 
 O schema é **Code-First**: as classes e resolvers do NestJS geram o arquivo [`apps/api/src/schema.gql`](apps/api/src/schema.gql) ao subir a API em desenvolvimento. O arquivo é versionado e será a fonte dos tipos do frontend.
 
+## Cobertura das user stories
+
+| Epic / stories | Entrega |
+| --- | --- |
+| Empresa (1.1, 1.2, 1.3) | Cadastro, listagem, detalhe e telas em `/companies` |
+| Colaboradores (2.1, 2.2, 2.3) | Cadastro e listagem por empresa; soft delete com `active` + `deletedAt` |
+| Hierarquia (3.1) | Associação de gestor, mesma empresa, máximo de um gestor e prevenção de ciclos, inclusive sob concorrência |
+| Relações (3.2, 3.3, 3.4) | Pares, liderados diretos e liderados de segundo nível, também exibidos no drawer do organograma |
+
+O desafio não exige autenticação. Departamentos, upload binário de fotos, lista de desativados e exclusão física ficaram fora do escopo do MVP.
+
 ### Operações
 
 | Operação | Descrição | Erros possíveis |
@@ -153,7 +164,7 @@ Exemplo:
 | `pnpm dev` | Sobe API e Web em modo desenvolvimento |
 | `pnpm build` | Build de todos os apps |
 | `pnpm lint` | Lint de todos os apps |
-| `pnpm test` | Testes unitários da API |
+| `pnpm test` | Testes unitários da API e do frontend |
 | `pnpm test:e2e` | Testes e2e da API |
 | `pnpm codegen` | Gera os tipos GraphQL do frontend a partir do `schema.gql` |
 | `pnpm typecheck` | Gera os tipos e verifica o TypeScript do frontend |
@@ -163,7 +174,7 @@ Exemplo:
 O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda em todo pull request e em push para a `main`: instalação com lockfile congelado, lint, testes unitários, testes e2e e build. O mesmo fluxo pode ser reproduzido localmente com:
 
 ```bash
-pnpm lint && pnpm test && pnpm test:e2e && pnpm build
+pnpm lint && pnpm typecheck && pnpm test && pnpm test:e2e && pnpm build
 ```
 
 ## Design
