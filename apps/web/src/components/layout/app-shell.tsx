@@ -5,23 +5,13 @@ import Link from "next/link";
 import {
   BellIcon,
   Building2Icon,
-  ChevronDownIcon,
   HelpCircleIcon,
   MenuIcon,
-  NetworkIcon,
-  UsersIcon,
   type LucideIcon,
 } from "lucide-react";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 import {
   Sheet,
@@ -44,20 +34,16 @@ interface AppShellProps {
   activePath: string;
   navItems?: AppNavItem[];
   companyName?: string;
-  companyCategory?: string;
 }
 
 const defaultNavItems: AppNavItem[] = [
   { href: "/companies", label: "Empresas", icon: Building2Icon },
-  { href: "/employees", label: "Colaboradores", icon: UsersIcon },
-  { href: "/org-chart", label: "Organograma", icon: NetworkIcon },
 ];
 
 function SidebarContent({
   activePath,
   navItems,
   companyName,
-  companyCategory,
 }: Omit<AppShellProps, "children"> & { navItems: AppNavItem[] }) {
   return (
     <div className="flex h-full flex-col bg-sidebar">
@@ -65,42 +51,28 @@ function SidebarContent({
         <BrandMark />
       </div>
       <Separator />
-      <div className="p-4">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="outline"
-              className="h-auto w-full justify-between rounded-xl bg-background px-3 py-2.5 text-left shadow-xs"
-            >
-              <span className="flex min-w-0 items-center gap-2.5">
-                <Avatar size="sm">
-                  <AvatarFallback className="bg-primary text-primary-foreground">
-                    {(companyName ?? "E").slice(0, 1)}
-                  </AvatarFallback>
-                </Avatar>
-
-                <span className="min-w-0">
-                  <span className="block truncate text-xs font-semibold">
-                    {companyName ?? "Empresa Demo"}
-                  </span>
-
-                  <span className="block truncate text-[11px] font-normal text-muted-foreground">
-                    {companyCategory ?? "Ambiente principal"}
-                  </span>
-                </span>
+      {companyName && (
+        <div className="p-4">
+          <Link
+            href="/companies"
+            className="flex w-full items-center gap-2.5 rounded-xl border bg-background px-3 py-2.5 text-left shadow-xs transition-colors hover:bg-muted/40"
+          >
+            <Avatar size="sm">
+              <AvatarFallback className="bg-primary text-primary-foreground">
+                {companyName.slice(0, 1)}
+              </AvatarFallback>
+            </Avatar>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-xs font-semibold">
+                {companyName}
               </span>
-
-              <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground" />
-            </Button>
-          </DropdownMenuTrigger>
-
-          <DropdownMenuContent align="start" className="w-56">
-            <DropdownMenuLabel>Empresas</DropdownMenuLabel>
-
-            <DropdownMenuItem>{companyName ?? "Empresa Demo"}</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
+              <span className="block truncate text-[11px] text-muted-foreground">
+                Empresa selecionada · trocar
+              </span>
+            </span>
+          </Link>
+        </div>
+      )}
       <nav
         className="flex-1 space-y-1 px-3 py-2"
         aria-label="Navegação principal"
@@ -136,7 +108,6 @@ export function AppShell({
   activePath,
   navItems = defaultNavItems,
   companyName,
-  companyCategory,
 }: AppShellProps) {
   return (
     <div className="min-h-dvh bg-background">
@@ -168,7 +139,6 @@ export function AppShell({
                   activePath={activePath}
                   navItems={navItems}
                   companyName={companyName}
-                  companyCategory={companyCategory}
                 />
               </SheetContent>
             </Sheet>
@@ -212,7 +182,6 @@ export function AppShell({
           activePath={activePath}
           navItems={navItems}
           companyName={companyName}
-          companyCategory={companyCategory}
         />
       </aside>
 

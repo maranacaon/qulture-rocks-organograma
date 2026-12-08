@@ -40,6 +40,7 @@ pnpm install
 # variáveis de ambiente
 cp .env.example .env
 cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env.local
 
 # banco de dados
 pnpm db:up        # sobe o PostgreSQL
@@ -51,6 +52,8 @@ pnpm dev
 ```
 
 Para subir apenas um dos apps: `pnpm dev:api` ou `pnpm dev:web`.
+
+O frontend usa `NEXT_PUBLIC_GRAPHQL_URL` para encontrar a API; o valor padrão é `http://localhost:3001/graphql`.
 
 Verificação rápida da API:
 
@@ -152,6 +155,8 @@ Exemplo:
 | `pnpm lint` | Lint de todos os apps |
 | `pnpm test` | Testes unitários da API |
 | `pnpm test:e2e` | Testes e2e da API |
+| `pnpm codegen` | Gera os tipos GraphQL do frontend a partir do `schema.gql` |
+| `pnpm typecheck` | Gera os tipos e verifica o TypeScript do frontend |
 
 ## Integração contínua
 
@@ -171,3 +176,12 @@ pnpm lint && pnpm test && pnpm test:e2e && pnpm build
 - Primitivos em `apps/web/src/components/ui` (shadcn/ui + Radix + CVA).
 - Componentes compostos e reutilizáveis em `components/layout`, `components/patterns` e `components/brand`.
 - Referência visual disponível em `http://localhost:3000/design-system`, com exemplos de shell responsivo, sidebar, cabeçalho, cards, métricas, campos, badges, diálogos e estados de carregamento/vazio.
+
+## Frontend
+
+- A tela `/companies` lista e cadastra empresas.
+- A rota `/companies/[id]` lista os colaboradores ativos, cadastra novos colaboradores e confirma a desativação.
+- O Apollo Client é configurado uma única vez no layout raiz.
+- As mutations atualizam a interface com `refetchQueries`.
+- Os códigos de domínio retornados por GraphQL são traduzidos na interface (`CONFLICT`, `NOT_FOUND`, `BAD_USER_INPUT` etc.).
+- Os documentos e tipos GraphQL são gerados por `pnpm codegen`; `dev`, `build` e `typecheck` executam o Codegen automaticamente.

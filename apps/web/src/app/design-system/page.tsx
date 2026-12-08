@@ -49,11 +49,8 @@ export default function DesignSystemPage() {
     <AppShell
       activePath="/design-system"
       companyName="Qulture Rocks Demo"
-      companyCategory="Diagnóstico organizacional"
       navItems={[
         { href: "/companies", label: "Empresas", icon: Building2Icon },
-        { href: "/employees", label: "Colaboradores", icon: UsersIcon },
-        { href: "/org-chart", label: "Organograma", icon: NetworkIcon },
         { href: "/design-system", label: "Design system", icon: PaletteIcon },
       ]}
     >

@@ -14,6 +14,7 @@
 # next.js
 /.next/
 /out/
+/src/generated/
 
 # production
 /build
@@ -30,6 +31,7 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
 
 # vercel
 .vercel
