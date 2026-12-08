@@ -5,6 +5,7 @@ const config: CodegenConfig = {
   documents: [
     "src/features/companies/graphql/companies.graphql.ts",
     "src/features/employees/graphql/employees.graphql.ts",
+    "src/features/org-chart/graphql/org-chart.graphql.ts",
   ],
   generates: {
     "src/generated/graphql/": {

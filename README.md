@@ -181,7 +181,10 @@ pnpm lint && pnpm test && pnpm test:e2e && pnpm build
 
 - A tela `/companies` lista e cadastra empresas.
 - A rota `/companies/[id]` lista os colaboradores ativos, cadastra novos colaboradores e confirma a desativação.
+- A rota `/companies/[id]/org-chart` exibe a árvore interativa com pan, zoom, minimapa e busca.
+- Ao selecionar um colaborador no organograma, o drawer mostra pares, liderados diretos e liderados de segundo nível, além de permitir alterar ou remover o gestor.
 - O Apollo Client é configurado uma única vez no layout raiz.
 - As mutations atualizam a interface com `refetchQueries`.
 - Os códigos de domínio retornados por GraphQL são traduzidos na interface (`CONFLICT`, `NOT_FOUND`, `BAD_USER_INPUT` etc.).
 - Os documentos e tipos GraphQL são gerados por `pnpm codegen`; `dev`, `build` e `typecheck` executam o Codegen automaticamente.
+- Zustand guarda apenas estado efêmero de interface: colaborador selecionado e busca no organograma. Dados da hierarquia continuam no cache do Apollo.

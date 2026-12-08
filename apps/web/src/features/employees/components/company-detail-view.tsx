@@ -72,7 +72,17 @@ export function CompanyDetailView({ companyId }: CompanyDetailViewProps) {
           eyebrow="Empresa"
           title={company?.name ?? "Carregando..."}
           description="Gerencie os colaboradores e acompanhe a distribuição da estrutura."
-          actions={<CreateEmployeeDialog companyId={companyId} />}
+          actions={
+            <>
+              <Button asChild variant="outline">
+                <Link href={`/companies/${companyId}/org-chart`}>
+                  <NetworkIcon />
+                  Ver organograma
+                </Link>
+              </Button>
+              <CreateEmployeeDialog companyId={companyId} />
+            </>
+          }
         />
 
         {error && <ErrorBanner message={firstGraphQLError(error)} />}
