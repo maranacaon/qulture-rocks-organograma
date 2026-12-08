@@ -21,6 +21,22 @@ describe("firstGraphQLError", () => {
     );
   });
 
+  it("explains hierarchy cycles clearly", () => {
+    expect(
+      firstGraphQLError({
+        errors: [
+          {
+            message:
+              "A manager cannot report, directly or indirectly, to their own report",
+            extensions: { code: "UNPROCESSABLE_ENTITY" },
+          },
+        ],
+      }),
+    ).toBe(
+      "O gestor escolhido já está abaixo deste colaborador na hierarquia.",
+    );
+  });
+
   it("falls back for unknown values", () => {
     expect(firstGraphQLError(null)).toBe(
       "Não foi possível concluir a operação.",

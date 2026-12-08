@@ -271,7 +271,11 @@ export function EmployeeDetailsSheet({
                     </SelectContent>
                   </Select>
 
-                  {errorMessage && <ErrorBanner message={errorMessage} />}
+                  {errorMessage && (
+                    <ErrorBanner
+                      message={`Não foi possível alterar o gestor. ${errorMessage}`}
+                    />
+                  )}
 
                   {successMessage && (
                     <p
