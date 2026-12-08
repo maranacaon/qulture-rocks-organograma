@@ -34,14 +34,23 @@ export function CompanyDetailView({ companyId }: CompanyDetailViewProps) {
   const employees = employeesQuery.data?.employees ?? [];
   const loading = companyQuery.loading || employeesQuery.loading;
   const error = companyQuery.error ?? employeesQuery.error;
+
   const withoutManager = employees.filter(
     (employee) => employee.managerId === null,
   ).length;
+
   const managers = new Set(
     employees.flatMap((employee) =>
       employee.managerId ? [employee.managerId] : [],
     ),
   ).size;
+
+  const managerIds = new Set(
+    employees.flatMap((employee) =>
+      employee.managerId ? [employee.managerId] : [],
+    ),
+  );
+
   const employeeNameById = new Map(
     employees.map((employee) => [employee.id, employee.name]),
   );
@@ -111,6 +120,7 @@ export function CompanyDetailView({ companyId }: CompanyDetailViewProps) {
             companyId={companyId}
             employees={employees}
             employeeNameById={employeeNameById}
+            managerIds={managerIds}
           />
         )}
       </div>

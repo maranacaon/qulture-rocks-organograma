@@ -1,9 +1,4 @@
-import {
-  BadgeCheckIcon,
-  CrownIcon,
-  MailIcon,
-  NetworkIcon,
-} from "lucide-react";
+import { CrownIcon, MailIcon, NetworkIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -15,6 +10,7 @@ interface EmployeeListProps {
   companyId: string;
   employees: DocumentType<typeof EmployeesDocument>["employees"];
   employeeNameById: Map<string, string>;
+  managerIds: Set<string>;
 }
 
 function initials(name: string) {
@@ -30,6 +26,7 @@ export function EmployeeList({
   companyId,
   employees,
   employeeNameById,
+  managerIds,
 }: EmployeeListProps) {
   return (
     <Card className="overflow-hidden p-0">
@@ -58,11 +55,11 @@ export function EmployeeList({
                 <div className="flex items-center gap-2">
                   <p className="truncate text-sm font-semibold">{employee.name}</p>
 
-                  {employee.managerId === null && (
-                    <BadgeCheckIcon
-                      className="size-4 shrink-0 text-secondary-foreground"
-                      aria-label="Sem gestor"
-                    />
+                  {managerIds.has(employee.id) && (
+                    <Badge variant="secondary" className="shrink-0">
+                      <CrownIcon />
+                      Gestor
+                    </Badge>
                   )}
                 </div>
 
