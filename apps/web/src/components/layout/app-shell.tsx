@@ -7,6 +7,7 @@ import {
   Building2Icon,
   HelpCircleIcon,
   MenuIcon,
+  PaletteIcon,
   type LucideIcon,
 } from "lucide-react";
 import { BrandMark } from "@/components/brand/brand-mark";
@@ -38,6 +39,9 @@ interface AppShellProps {
 
 const defaultNavItems: AppNavItem[] = [
   { href: "/companies", label: "Empresas", icon: Building2Icon },
+  ...(process.env.NODE_ENV === "development"
+    ? [{ href: "/design-system", label: "Design system", icon: PaletteIcon }]
+    : []),
 ];
 
 function SidebarContent({
