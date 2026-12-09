@@ -60,32 +60,29 @@ export default function DesignSystemPage() {
           title="Design system"
           description="Componentes reutilizáveis baseados na identidade Qulture Rocks."
           actions={
-            <>
-              <Button variant="outline">Documentação</Button>
-              <Dialog>
-                <DialogTrigger asChild>
-                  <Button>
-                    <PlusIcon />
-                    Novo exemplo
-                  </Button>
-                </DialogTrigger>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button>
+                  <PlusIcon />
+                  Novo exemplo
+                </Button>
+              </DialogTrigger>
 
-                <DialogContent>
-                  <DialogHeader>
-                    <DialogTitle>Componente de referência</DialogTitle>
-                    <DialogDescription>
-                      Os diálogos seguem o mesmo raio, cor de borda e hierarquia
-                      tipográfica dos cards.
-                    </DialogDescription>
-                  </DialogHeader>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Componente de referência</DialogTitle>
+                  <DialogDescription>
+                    Os diálogos seguem o mesmo raio, cor de borda e hierarquia
+                    tipográfica dos cards.
+                  </DialogDescription>
+                </DialogHeader>
 
-                  <div className="grid gap-2">
-                    <span className="text-xs font-medium">Nome</span>
-                    <Input placeholder="Digite um nome" autoFocus />
-                  </div>
-                </DialogContent>
-              </Dialog>
-            </>
+                <div className="grid gap-2">
+                  <span className="text-xs font-medium">Nome</span>
+                  <Input placeholder="Digite um nome" autoFocus />
+                </div>
+              </DialogContent>
+            </Dialog>
           }
         />
 
